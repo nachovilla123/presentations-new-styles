@@ -9,7 +9,9 @@ leé primero el [`PLAYBOOK`](PLAYBOOK.md).
 - **Slide**: un componente React + un `export const meta` con sus datos (título, transición, pasos…).
 - **Tema**: el estilo visual completo (fondo animado, tipografías, colores, forma de las tarjetas). Hay 20.
   Una slide elige uno con `<ThemedSlide theme="synthwave">`.
-- **Kit**: componentes sueltos para el contenido (tarjetas, números, citas) y para el movimiento (marquee, spotlight…).
+- **Kit**: componentes sueltos para el contenido (tarjetas, números, citas), para el movimiento (marquee, spotlight…) y
+  **piezas de estilo** (texto neón, cromado, glitch, papel roto, sprites…) que se pueden usar solas, sin adoptar un tema entero.
+- **Catálogo**: el deck `catalogo` muestra cada pieza funcionando junto a su código (`/?deck=catalogo`).
 - **Build / paso**: una slide con `steps: 3` revela algo nuevo en cada "siguiente" antes de pasar a la próxima.
 - **Motor** (`src/deck/`): router, transiciones, teclado, barra de progreso. No hace falta tocarlo.
 
@@ -112,6 +114,8 @@ En la slide `todos-los-temas` del starter, `&theme=glitch` fija un tema en vez d
 | `src/deck/` | `Deck` (router/teclado), `Frame`, `Step`, `StyleStage`, helpers (`MaskWords`, `Odometer`, `NetworkCanvas`, `ParticleText`, `useScramble`) | Casi nunca |
 | `src/kit/themes/` | Los 20 temas (`definitions.tsx`), `ThemedSlide`, partes temáticas | Al agregar un tema |
 | `src/kit/effects/` | `Marquee`, `RollingWords`, `ScrambleText`, `Ring3D`, `Spotlight`, `BeforeAfter` | Al agregar un efecto |
+| `src/kit/styles/` | Piezas de estilo sueltas por familia (ver sección 9) | Al agregar una pieza |
+| `src/catalog/` | Datos (`entries.tsx`) y vista (`CatalogSlide`) del catálogo | Al documentar una pieza nueva |
 | `src/decks/*` | Las presentaciones | Siempre |
 | `src/styles/` | `theme.css` (tokens y clases base), `fx.css` (estilos de efectos), `gallery.css` (showroom) | Al agregar un efecto/tema con CSS |
 
@@ -125,17 +129,57 @@ Los estilos que necesitan CSS propio (keyframes, patrones) van en `fx.css` o `ga
 3. Si usa una tipografía nueva, sumala al `<link>` de Google Fonts en `index.html`.
 4. Probalo con `/?deck=starter&theme=<id>#/todos-los-temas`.
 
-## 9. Agregar un efecto nuevo
+## 9. Piezas de estilo sueltas (`src/kit/styles/`)
+
+Los recursos visuales de cada estilo viven como componentes independientes, **organizados por familia**:
+
+| Carpeta | Piezas |
+|---|---|
+| `neon/` | `NeonText`, `GridFloor`, `RetroSun`, `Starfield` |
+| `chrome/` | `ChromeText`, `ChromeRing`, `Sparkle` |
+| `glitch/` | `GlitchText`, `ScanlineOverlay` |
+| `glass/` | `GlassPanel`, `GlowBlobs` |
+| `pop/` | `BendayDots`, `Starburst`, `PopText` |
+| `risograph/` | `RisoDots`, `RisoLayer`, `GrainOverlay` |
+| `paper/` | `TornPaper`, `Tape` |
+| `clay/` | `ClayBlob`, `ClayText` |
+| `brutal/` | `BrutalCard`, `TickerStrip` |
+| `pixel/` | `PixelSprite` (+ `PIXEL_SPRITES`), `PixelGround`, `Win95Window` |
+| `geometric/` | `Squiggle`, `ZigZag`, `ColumnGuides` |
+| `isometric/` | `IsoTowers`, `DrawnPath` |
+
+Los temas (`definitions.tsx`) se arman **componiendo estas piezas**, así que un estilo nuevo casi siempre es mezclar piezas existentes.
+Se pueden usar en cualquier slide, con `Frame`, con `ThemedSlide` o con `StyleStage`:
+
+```tsx
+<StyleStage number="01" name="Mi slide" background="#0d0221" color="#fff">
+  <Starfield />
+  <GridFloor heightPercent={30} />
+  <NeonText style={{ fontSize: '8vw' }}>HOLA</NeonText>
+</StyleStage>
+```
+
+Convenciones de las piezas: `position: absolute` solo cuando son fondos (llenan el contenedor posicionado); las piezas con tamaño
+reciben `sizeVw`; los colores son props con un valor por defecto del estilo original; todas respetan `prefers-reduced-motion`
+cuando animan fondos. Para ver cada una funcionando: `/?deck=catalogo`.
+
+## 9b. Agregar una pieza al catálogo
+
+1. Creá el componente en `src/kit/styles/<familia>/` y exportalo desde el `index.ts` de la carpeta.
+2. Sumá una entrada a `ENTRIES` en `src/catalog/entries.tsx` (nombre, resumen, `code`, fondo/`tone` de la demo y un `Demo`).
+3. Si es una familia nueva: agregala a `FAMILIES` y creá `src/decks/catalogo/NN-familia.tsx` (copiá uno existente y cambiá el id).
+
+## 10. Agregar un efecto nuevo
 
 1. Creá `src/kit/effects/MiEfecto.tsx` con props claras y sin dependencias del contenido.
 2. Exportalo en `src/kit/effects/index.ts`.
 3. Si necesita CSS/keyframes, agregalos a `src/styles/fx.css`.
-4. Documentalo en [`COMPONENTES.md`](COMPONENTES.md) y mostralo en una slide del showroom.
+4. Documentalo en [`COMPONENTES.md`](COMPONENTES.md) y sumalo al catálogo (ver 9b).
 
 Reglas de oro: limpiar listeners/timers en `useEffect`; no usar `vector-effect: non-scaling-stroke` ni `stroke-dasharray`
 manual en un path con `pathLength` animado; respetar `prefers-reduced-motion` en animaciones de fondo (ya hay una regla global).
 
-## 10. Problemas frecuentes
+## 11. Problemas frecuentes
 
 | Síntoma | Causa y solución |
 |---|---|

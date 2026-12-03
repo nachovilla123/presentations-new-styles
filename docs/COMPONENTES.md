@@ -22,6 +22,7 @@ Ver cada pieza funcionando: **showroom** (`/`) y **starter** (`/?deck=starter`).
 | Palabra hecha de partículas | `ParticleText` | deck |
 | Burbujas / garabatos de fondo | `Burbujas`, `CroquisCiclo`, `CroquisOnda` | deck |
 | Lienzo libre a pantalla completa | `StyleStage` | deck |
+| Cualquier recurso de un estilo (neón, cromo, glitch, papel…) | ver **Piezas de estilo** | kit |
 | Layout "papel y tinta" con encabezado | `Frame` | deck |
 
 ---
@@ -159,6 +160,49 @@ Todo el showroom 33–52 está hecho con esto.
 ### `Frame`
 Layout "papel y tinta": encabezado con marca + `meta.seccion` y cuerpo. Props: `meta`, `isCentered?`, `backdrop?`.
 Clases útiles dentro: `display`, `eyebrow`, `sub`, `body`, `reveal` (entra con desenfoque; escalona por orden), `cards`/`card`, `chips`/`chip`, `quote`, `stats`/`stat`, `two-col`, `code-panel`/`code`, `portada-kicker`.
+
+---
+
+## Piezas de estilo (`kit/styles`)
+
+Recursos visuales de cada estilo, usables solos. Cada una se ve funcionando, con su código, en el **catálogo** (`/?deck=catalogo`).
+Los colores son props con el valor original del estilo; las que son fondo llenan el contenedor posicionado.
+
+| Familia | Pieza | Props principales | Para qué |
+|---|---|---|---|
+| neon | `NeonText` | `color`, `haloColor`, `isFlickering` | Texto de tubo de neón |
+| neon | `GridFloor` | `lineColor`, `crossColor`, `baseColor`, `heightPercent`, `cellVw`, `speedSeconds` | Piso en perspectiva que avanza |
+| neon | `RetroSun` | `sizeVw`, `colors`, `isStriped`, `isPulsing` | Sol synthwave (rayado) o vaporwave (liso) |
+| neon | `Starfield` | `count`, `heightPercent` | Estrellas que titilan |
+| chrome | `ChromeText` | `children: string` | Texto metálico con brillo que barre |
+| chrome | `ChromeRing` | `sizeVw`, `isReversed`, `style` | Anillo cromado que gira |
+| chrome | `Sparkle` | `sizeVw`, `delay`, `fill`, `stroke` | Destello de 4 puntas |
+| glitch | `GlitchText` | `children: string` | Texto en canales RGB que tiemblan |
+| glitch | `ScanlineOverlay` | `tearCount` | Líneas CRT y barras de interferencia |
+| glass | `GlowBlobs` | `colors` | Manchas de color que vagan |
+| glass | `GlassPanel` | `radius`, `blur`, `style` | Vidrio esmerilado |
+| pop | `BendayDots` | `dotColor`, `backgroundColor`, `sizeVw`, `isDrifting`, `opacity` | Trama de cómic |
+| pop | `Starburst` | `spikes`, `fill`, `stroke`, `sizeVw`, `isAnimated` | Explosión con contenido al centro |
+| pop | `PopText` | `color`, `outlineColor`, `isShaking` | Letras de efecto de sonido |
+| risograph | `RisoDots` | `ink`, `widthVw`, `heightVw`, `isMirrored` | Trama que se desvanece |
+| risograph | `RisoLayer` | `durationSeconds`, `isReversed`, `style` | Capa de tinta con desalineación |
+| risograph | `GrainOverlay` | `opacity` | Grano de papel |
+| paper | `TornPaper` | `color`, `edge`, `rotationDeg`, `isWobbling` | Papel con bordes rotos |
+| paper | `Tape` | `rotationDeg` | Cinta adhesiva |
+| clay | `ClayBlob` | `color`, `sizeVw`, `radius`, `bobSeconds`, `tiltDeg` | Plastilina que rebota |
+| clay | `ClayText` | `color` | Letras extruidas |
+| brutal | `BrutalCard` | `background`, `rotationDeg`, `shadowVw` | Caja de borde grueso y sombra dura |
+| brutal | `TickerStrip` | `text`, `background`, `color` | Cinta de texto que corre |
+| pixel | `PixelSprite` | `sprite`, `size`, `isHopping` | Bitmap definido como filas de texto (`PIXEL_SPRITES`: heart, ghost, coin) |
+| pixel | `PixelGround` | `height`, `speedSeconds` | Suelo de plataformas |
+| pixel | `Win95Window` | `title`, `style` | Ventana retro |
+| geometric | `Squiggle`, `ZigZag` | `color`, `sizeVw`, `isFloating` | Garabatos Memphis |
+| geometric | `ColumnGuides` | `columns`, `color`, `isAnimated` | Guías de grilla (Swiss) |
+| isometric | `IsoTowers` | `heights`, `isBreathing` | Ciudad isométrica |
+| isometric | `DrawnPath` | `d`, `delay`, `duration`, `stroke`, `strokeWidth` | Trazo que se dibuja (dentro de un `<svg>`) |
+| themes | `LowPolyMesh` | — | Malla de triángulos con brillo |
+
+Bitmap propio para `PixelSprite`: `{ rows: ['.##.', '####'], palette: { '#': '#f00' } }` (`.` es transparente).
 
 ---
 

@@ -28,7 +28,7 @@ export function Deck() {
       if (clamped === index) return;
       setDirection(clamped > index ? 1 : -1);
       arrivalStepRef.current = arrivalStep;
-      window.location.hash = `/${slides[clamped].id}`;
+      window.location.hash = slides[clamped].id; // `#portada`: los artifacts de claude.ai solo pasan hashes simples
     },
     [index],
   );

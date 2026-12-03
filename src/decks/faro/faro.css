@@ -1,0 +1,128 @@
+/*
+ * FARO — estilos del deck "Presentación Final · RE", tomados tal cual del artifact original.
+ * Todo vive dentro de `.faro-stage` para no chocar con el resto del proyecto (theme.css también
+ * define `.rule`, `.chip`, `.card`…). Las medidas siguen en `cqw`: el lienzo 16:9 es el contenedor.
+ */
+.faro-stage {
+  --bg: #f4f8f9;
+  --navy: #133553;
+  --deep: #0c2236;
+  --teal: #90dfde;
+  --teal-lt: #b4eae8;
+  --slate: #496f7f;
+  --cyan: #daf5f4;
+  --ink-faint: #7f9aa6;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--navy);
+  transition: background-color 0.45s ease;
+
+  & * { box-sizing: border-box; }
+
+  /* ============ LIENZO 16:9 ============ */
+  .faro-canvas {
+    position: relative;
+    width: min(100vw, 177.78vh);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .sl { width: 100%; height: 100%; padding: 7cqw 8cqw; display: flex; flex-direction: column; justify-content: center; gap: 2.4cqw; position: relative; }
+  .sl--navy { background: var(--navy); color: #fff; }
+  .sl--deep { background: var(--deep); color: #fff; }
+  .sl--light { background: #fff; color: var(--navy); }
+  .sl--center { align-items: center; text-align: center; }
+
+  .t-hero { font-size: 11cqw; font-weight: 800; letter-spacing: -.03em; line-height: .95; margin: 0; }
+  .t-h1 { font-size: 5.4cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin: 0; text-wrap: balance; }
+  .t-h2 { font-size: 4.1cqw; font-weight: 700; letter-spacing: -.02em; line-height: 1.14; margin: 0; text-wrap: balance; }
+  .t-h3 { font-size: 3cqw; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; margin: 0; }
+  .t-body { font-size: 2.3cqw; line-height: 1.35; margin: 0; }
+  .t-cap { font-size: 1.55cqw; letter-spacing: .02em; margin: 0; }
+  .muted-l { color: var(--slate); }
+  .muted-d { color: #a8c6d1; }
+  .teal { color: var(--teal); }
+  .tealdk { color: #2f6b73; }
+  .rule { height: .4cqw; width: 14cqw; background: var(--teal); border-radius: 1cqw; margin: .6cqw 0; border: 0; transform-origin: left center; }
+  .sl--center .rule { transform-origin: center; }
+
+  .kicker { margin: 0; font-size: 1.15cqw; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #2f6b73; }
+
+  /* ============ PIEZAS ============ */
+  .tag { font-size: .85cqw; font-weight: 700; padding: .15cqw .45cqw; border-radius: .3cqw; white-space: nowrap; display: inline-block; }
+  .tag--pr { background: #daf5f4; color: #1d5a63; }
+  .tag--det { background: #e2eef0; color: #255e69; }
+  .mono { font-family: var(--mono); }
+  .diff { background: #0c2236; border-radius: .7cqw; padding: 1cqw 1.2cqw; font-size: 1.25cqw; line-height: 1.6; }
+  .diff div { white-space: pre; color: #c8dde4; }
+  .diff .del { background: rgba(214, 84, 110, .20); color: #ffc2ce; }
+  .diff .add { background: rgba(90, 200, 150, .20); color: #a9f0cd; }
+
+  .propbar { display: flex; height: 4.2cqw; border-radius: .7cqw; overflow: hidden; width: 100%; }
+  .propbar span { display: flex; align-items: center; justify-content: center; font-size: 1.7cqw; font-weight: 800; white-space: nowrap; overflow: hidden; }
+
+  .modulo { font-size: 1.6cqw; font-weight: 800; color: #133553; background: #f3f8f9; border: .2cqw solid #cddfe4; border-radius: .8cqw; padding: .7cqw 1.5cqw; white-space: nowrap; }
+  .modulo-flecha { font-size: 2cqw; font-weight: 800; color: #2f6b73; }
+  .limite { display: inline-block; font-size: 1.5cqw; font-weight: 700; color: #133553; padding: .55cqw 1.3cqw; border-radius: 5cqw; border: .2cqw solid #cddfe4; background: #fff; }
+
+  /* ============ ENCABEZADO DE MARCA ============ */
+  .slhdr { position: absolute; top: 2.2cqw; right: 2.8cqw; z-index: 3; line-height: 0; }
+  .slhdr img { height: 5cqw; width: auto; display: block; }
+  .slhdr--dark { background: #fff; border-radius: .7cqw; padding: .75cqw 1.1cqw; top: 1.45cqw; right: 1.7cqw; box-shadow: 0 .3cqw 1.4cqw rgba(4, 16, 28, .35); }
+
+  /* ============ HAZ DE LUZ (separadores de demo) ============ */
+  .beamline { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .beamline::after {
+    content: ""; position: absolute; left: -10%; top: -40%; width: 70%; height: 180%;
+    background: linear-gradient(105deg, transparent 42%, rgba(144, 223, 222, .16) 50%, transparent 58%);
+    animation: faro-barrido 7s ease-in-out infinite;
+  }
+
+  /* Resplandor detrás del logo de portada y cierre: la luz del faro "respira". */
+  .faro-glow {
+    position: absolute; left: 50%; top: 50%; width: 46cqw; aspect-ratio: 1; border-radius: 50%;
+    transform: translate(-50%, -62%);
+    background: radial-gradient(circle, rgba(144, 223, 222, .38) 0%, rgba(144, 223, 222, 0) 65%);
+    animation: faro-respira 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Camino del roadmap: la raya central avanza como una ruta. */
+  .rm-raya { animation: faro-ruta 1.6s linear infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .beamline::after, .faro-glow, .rm-raya { animation: none; }
+  }
+}
+
+@keyframes faro-barrido {
+  0% { transform: translateX(-40%); }
+  50% { transform: translateX(120%); }
+  100% { transform: translateX(-40%); }
+}
+
+@keyframes faro-respira {
+  0%, 100% { opacity: .55; transform: translate(-50%, -62%) scale(.92); }
+  50% { opacity: 1; transform: translate(-50%, -62%) scale(1.06); }
+}
+
+@keyframes faro-ruta {
+  to { stroke-dashoffset: -48; }
+}
+
+/* Barra de progreso y puntos de build del motor, con la paleta de FARO. */
+.deck-viewport:has(.faro-stage) {
+  .progress { background: #74b0b8; }
+  /* Abajo al centro: en la esquina pisaban las leyendas "LECCIONES APRENDIDAS" y "ROADMAP". */
+  .step-dots { right: 50%; transform: translateX(50%); bottom: 1.2vh; }
+  .step-dots i { border-color: #cddfe4; }
+  .step-dots i.on { border-color: #2f6b73; background: #2f6b73; }
+}

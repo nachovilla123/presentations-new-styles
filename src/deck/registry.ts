@@ -2,7 +2,8 @@ import type { RegisteredSlide, SlideModule } from './types';
 
 const modules = import.meta.glob<SlideModule>('../decks/*/[0-9]*.tsx', { eager: true });
 
-const DEFAULT_DECK_ID = 'showroom';
+/** Deck que abre sin `?deck=`. `VITE_DEFAULT_DECK` lo cambia para exportar un deck solo (ver `build:faro`). */
+const DEFAULT_DECK_ID: string = import.meta.env.VITE_DEFAULT_DECK || 'showroom';
 
 /** Slides of every deck, grouped by the folder name under `src/decks/`. */
 const slidesByDeck = new Map<string, RegisteredSlide[]>();

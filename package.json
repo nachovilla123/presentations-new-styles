@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:faro": "VITE_DEFAULT_DECK=faro vite build --base ./ --outDir dist-faro"
   },
   "dependencies": {
     "motion": "^14.0.0",

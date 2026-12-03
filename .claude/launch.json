@@ -1,0 +1,28 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "deck",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev",
+        "--port",
+        "5173"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "faro-export",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--outDir",
+        "dist-faro",
+        "--port",
+        "4174"
+      ],
+      "port": 4174
+    }
+  ]
+}

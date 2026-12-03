@@ -13,6 +13,7 @@ pnpm dev          # http://localhost:5173
 | Quiero ver… | URL |
 |---|---|
 | **Showroom**: 52 slides de demostración (estilos, efectos, builds) | `http://localhost:5173/` |
+| **Catálogo en vivo**: cada pieza del kit funcionando, con su código para copiar | `http://localhost:5173/?deck=catalogo` |
 | **Starter**: 7 slides armadas solo con el kit | `http://localhost:5173/?deck=starter#/portada` |
 | Tu propio deck `src/decks/mi-charla/` | `http://localhost:5173/?deck=mi-charla` |
 
@@ -23,9 +24,11 @@ Teclas: `→ ↓ Espacio` siguiente · `← ↑` anterior · `O` resumen · `F` 
 ```
 src/
   deck/     Motor: router por hash, transiciones, builds por paso, helpers de animación
-  kit/      Piezas reutilizables: 20 temas (ThemedSlide…) y efectos (Marquee, Spotlight…)
+  kit/      Piezas reutilizables: 20 temas, efectos (Marquee…) y piezas de estilo sueltas por familia (NeonText…)
+  catalog/  Datos y vista del catálogo en vivo
   decks/
     showroom/  52 demos (referencia visual, no se edita para una charla)
+    catalogo/  Catálogo: una slide por familia de piezas, con demo y código
     starter/   Punto de partida: copiá esta carpeta para tu charla
   styles/   theme.css (tokens), fx.css (efectos), gallery.css (estilos del showroom)
 docs/       Guías (empezá por GUIA.md)

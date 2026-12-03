@@ -1,6 +1,10 @@
 import type { CSSProperties } from 'react';
 import { NetworkCanvas } from '../../deck';
 import { Marquee } from '../effects';
+import {
+  BendayDots, ChromeRing, ClayBlob, ColumnGuides, GlowBlobs, GrainOverlay, GridFloor, PixelGround, RetroSun, RisoDots,
+  RisoLayer, ScanlineOverlay, Sparkle, Squiggle, Starfield, Tape, TickerStrip, TornPaper, ZigZag,
+} from '../styles';
 import { LowPolyMesh } from './LowPolyMesh';
 import type { ThemeDef, ThemeId } from './types';
 
@@ -20,9 +24,7 @@ const swiss: ThemeDef = {
   chip: { borderRadius: 0, borderWidth: 1 },
   Backdrop: () => (
     <div style={FILL}>
-      {[8.33, 25, 41.66, 58.33, 75, 91.66].map((left) => (
-        <i key={left} style={abs({ top: 0, bottom: 0, left: `${left}%`, width: 1, background: 'rgb(0 0 0 / 0.07)' })} />
-      ))}
+      <ColumnGuides columns={12} isAnimated={false} />
       <div style={abs({ right: '6vw', top: '-5vw', width: '16vw', height: '16vw', borderRadius: '50%', background: '#e30613' })} />
     </div>
   ),
@@ -51,7 +53,11 @@ const popArt: ThemeDef = {
   headingStyle: { color: '#e4002b', WebkitTextStroke: '0.14vw #111', textShadow: '0.35vw 0.35vw 0 #111', letterSpacing: '0.03em', lineHeight: 0.95 },
   card: { background: '#fff', border: '3px solid #111', borderRadius: 16, boxShadow: '0.45vw 0.45vw 0 #111' },
   chip: { background: '#fff', borderWidth: 3 },
-  Backdrop: () => <div style={FILL}><div className="benday" style={{ position: 'absolute', inset: 0, opacity: 0.55 }} /></div>,
+  Backdrop: () => (
+    <div style={FILL}>
+      <BendayDots opacity={0.55} />
+    </div>
+  ),
 };
 
 const flat: ThemeDef = {
@@ -83,9 +89,9 @@ const clay: ThemeDef = {
   chip: { borderRadius: 999, background: '#fff3ea', borderWidth: 0 },
   Backdrop: () => (
     <div style={FILL}>
-      <div className="clay" style={{ right: '-4vw', top: '-4vw', width: '16vw', height: '16vw', borderRadius: '50%', ['--clay' as string]: '#f4a6c0' } as CSSProperties} />
-      <div className="clay" style={{ left: '-3vw', bottom: '-3vw', width: '12vw', height: '12vw', borderRadius: '40%', ['--clay' as string]: '#7fd6c2', ['--bob' as string]: '5s' } as CSSProperties} />
-      <div className="clay" style={{ right: '6vw', bottom: '3vw', width: '7vw', height: '7vw', borderRadius: '50%', ['--clay' as string]: '#ffd166', ['--bob' as string]: '3.6s' } as CSSProperties} />
+      <ClayBlob color="#f4a6c0" sizeVw={16} style={{ position: 'absolute', right: '-4vw', top: '-4vw' }} />
+      <ClayBlob color="#7fd6c2" sizeVw={12} radius="40%" bobSeconds={5} style={{ position: 'absolute', left: '-3vw', bottom: '-3vw' }} />
+      <ClayBlob color="#ffd166" sizeVw={7} bobSeconds={3.6} style={{ position: 'absolute', right: '6vw', bottom: '3vw' }} />
     </div>
   ),
 };
@@ -98,9 +104,7 @@ const glass: ThemeDef = {
   chip: { borderRadius: 999, background: 'rgb(255 255 255 / 0.1)', border: '1px solid rgb(255 255 255 / 0.3)' },
   Backdrop: () => (
     <div style={FILL}>
-      <div className="glow-blob" style={{ left: '4vw', top: '2vw', width: '22vw', height: '22vw', background: '#ff4ecd' }} />
-      <div className="glow-blob" style={{ right: '4vw', top: '6vw', width: '26vw', height: '26vw', background: '#4d7cff', ['--dx' as string]: '-8vw', ['--wander' as string]: '15s' } as CSSProperties} />
-      <div className="glow-blob" style={{ left: '38vw', bottom: '-8vw', width: '24vw', height: '24vw', background: '#22e1c0', ['--dy' as string]: '-8vw', ['--wander' as string]: '12s' } as CSSProperties} />
+      <GlowBlobs />
     </div>
   ),
 };
@@ -114,13 +118,11 @@ const y2k: ThemeDef = {
   chip: { borderRadius: 999, background: 'rgb(255 255 255 / 0.6)', borderColor: '#fff' },
   Backdrop: () => (
     <div style={FILL}>
-      <div className="chrome-ring" style={{ left: '-6vw', bottom: '-10vw', width: '24vw', height: '24vw' }} />
-      <div className="chrome-ring" style={{ right: '-4vw', top: '-8vw', width: '20vw', height: '20vw', animationDirection: 'reverse' }} />
-      {[['10%', '16%', 4], ['86%', '12%', 5], ['90%', '74%', 3]].map(([left, top, size], index) => (
-        <svg key={index} viewBox="0 0 40 40" style={abs({ left: left as string, top: top as string, width: `${size}vw`, animation: `twinkle 2.6s ease-in-out ${index * 0.7}s infinite` })}>
-          <path d="M20 0 C21 14 26 19 40 20 C26 21 21 26 20 40 C19 26 14 21 0 20 C14 19 19 14 20 0Z" fill="#fff" stroke="#6f86c9" strokeWidth="1" />
-        </svg>
-      ))}
+      <ChromeRing sizeVw={24} style={{ position: 'absolute', left: '-6vw', bottom: '-10vw' }} />
+      <ChromeRing sizeVw={20} isReversed style={{ position: 'absolute', right: '-4vw', top: '-8vw' }} />
+      <Sparkle sizeVw={4} style={{ position: 'absolute', left: '10%', top: '16%' }} />
+      <Sparkle sizeVw={5} delay={0.7} style={{ position: 'absolute', left: '86%', top: '12%' }} />
+      <Sparkle sizeVw={3} delay={1.4} style={{ position: 'absolute', left: '90%', top: '74%' }} />
     </div>
   ),
 };
@@ -135,7 +137,8 @@ const synthwave: ThemeDef = {
   safeBottom: '12vw',
   Backdrop: () => (
     <div style={FILL}>
-      <div className="synth-floor" style={{ height: '26%' }} />
+      <Starfield count={24} heightPercent={40} />
+      <GridFloor heightPercent={26} />
     </div>
   ),
 };
@@ -149,16 +152,12 @@ const risograph: ThemeDef = {
   chip: { borderColor: '#ff48b0', borderRadius: 4 },
   Backdrop: () => (
     <div style={FILL}>
-      <div className="riso-dots" style={{ left: '2vw', bottom: '2vw', width: '26vw', height: '12vw', ['--ink' as string]: '#ff48b0' } as CSSProperties} />
-      <div className="riso-dots" style={{ right: '2vw', top: '2vw', width: '22vw', height: '10vw', ['--ink' as string]: '#2b59c3', transform: 'scaleX(-1)' } as CSSProperties} />
-      <div className="riso-layer" style={{ right: '-4vw', bottom: '-6vw', width: '18vw', height: '18vw', borderRadius: '50%', background: '#ff48b0', opacity: 0.8 }} />
-      <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', mixBlendMode: 'multiply', opacity: 0.45 }}>
-        <filter id="kit-riso-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" />
-          <feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0.9 -0.25" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#kit-riso-grain)" />
-      </svg>
+      <RisoDots ink="#ff48b0" widthVw={26} heightVw={12} style={{ position: 'absolute', left: '2vw', bottom: '2vw' }} />
+      <RisoDots ink="#2b59c3" widthVw={22} heightVw={10} isMirrored style={{ position: 'absolute', right: '2vw', top: '2vw' }} />
+      <RisoLayer style={{ right: '-4vw', bottom: '-6vw', width: '18vw', height: '18vw', borderRadius: '50%', background: '#ff48b0', opacity: 0.8 }}>
+        <span />
+      </RisoLayer>
+      <GrainOverlay />
     </div>
   ),
 };
@@ -172,9 +171,9 @@ const collage: ThemeDef = {
   chip: { background: '#f6efe0', borderRadius: 2, borderWidth: 1 },
   Backdrop: () => (
     <div style={FILL}>
-      <div style={abs({ right: '-3vw', top: '-3vw', width: '20vw', height: '14vw', background: '#ef7b9b', transform: 'rotate(8deg)', clipPath: 'polygon(0 4%, 20% 0, 40% 6%, 60% 1%, 80% 5%, 100% 0, 98% 60%, 100% 100%, 0 96%)' })} />
-      <div style={abs({ left: '-3vw', bottom: '-2vw', width: '22vw', height: '10vw', background: '#4aa7a0', transform: 'rotate(-4deg)', clipPath: 'polygon(0 6%, 18% 0, 38% 5%, 60% 0, 82% 6%, 100% 2%, 98% 100%, 0 96%)' })} />
-      <div className="tape" style={{ right: '6vw', top: '1vw', transform: 'rotate(6deg)' }} />
+      <TornPaper color="#ef7b9b" rotationDeg={8} style={{ position: 'absolute', right: '-3vw', top: '-3vw', width: '20vw', height: '14vw' }} />
+      <TornPaper color="#4aa7a0" edge="straight" rotationDeg={-4} style={{ position: 'absolute', left: '-3vw', bottom: '-2vw', width: '22vw', height: '10vw' }} />
+      <Tape rotationDeg={6} style={{ position: 'absolute', right: '6vw', top: '1vw' }} />
     </div>
   ),
 };
@@ -188,9 +187,7 @@ const glitch: ThemeDef = {
   chip: { borderRadius: 0, borderColor: '#ff2a55' },
   Backdrop: () => (
     <div style={FILL}>
-      <i className="tear" style={{ ['--dur' as string]: '3.2s' } as CSSProperties} />
-      <i className="tear" style={{ ['--dur' as string]: '4.4s', ['--delay' as string]: '-2s' } as CSSProperties} />
-      <div className="scanlines" />
+      <ScanlineOverlay tearCount={2} />
     </div>
   ),
 };
@@ -214,8 +211,8 @@ const neobrutalism: ThemeDef = {
   safeBottom: '6vw',
   Backdrop: () => (
     <div style={FILL}>
-      <div className="neo-strip" style={{ bottom: '1.5vw', fontSize: '1.6vw' }}>
-        <div>{'NEOBRUTALISM ✱ SIN FILTROS ✱ SOMBRAS DURAS ✱ '.repeat(10)}</div>
+      <div style={abs({ left: '-2vw', right: '-2vw', bottom: '1.5vw' })}>
+        <TickerStrip text="NEOBRUTALISM ✱ SIN FILTROS ✱ SOMBRAS DURAS" />
       </div>
     </div>
   ),
@@ -247,15 +244,14 @@ const memphis: ThemeDef = {
   chip: { background: '#ffd23f', border: '3px solid #111', borderRadius: 0 },
   Backdrop: () => (
     <div style={FILL}>
+      <Squiggle sizeVw={10} style={{ position: 'absolute', right: '6vw', bottom: '3vw' }} />
+      <ZigZag sizeVw={9} style={{ position: 'absolute', left: '3vw', top: '3vw' }} />
       <svg viewBox="0 0 100 100" style={abs({ right: '3vw', top: '2vw', width: '9vw', animation: 'mem-float 7s ease-in-out infinite' })}>
         <polygon points="50,6 94,90 6,90" fill="#ffd23f" stroke="#111" strokeWidth="5" strokeLinejoin="round" />
       </svg>
       <svg viewBox="0 0 100 100" style={abs({ left: '2vw', bottom: '3vw', width: '8vw', animation: 'mem-float 6s ease-in-out -2s infinite' })}>
         <circle cx="50" cy="50" r="42" fill="#ff5c8a" stroke="#111" strokeWidth="5" />
         <circle cx="50" cy="50" r="16" fill="#fff" stroke="#111" strokeWidth="5" />
-      </svg>
-      <svg viewBox="0 0 100 100" style={abs({ right: '6vw', bottom: '3vw', width: '10vw', animation: 'mem-float 8s ease-in-out -1s infinite' })}>
-        <path d="M5 50 Q20 10 35 50 T65 50 T95 50" fill="none" stroke="#00b3a4" strokeWidth="9" strokeLinecap="round" />
       </svg>
     </div>
   ),
@@ -272,8 +268,10 @@ const vaporwave: ThemeDef = {
   safeBottom: '10vw',
   Backdrop: () => (
     <div style={FILL}>
-      <div style={abs({ left: '50%', bottom: '24%', width: '16vw', height: '16vw', marginLeft: '-8vw', borderRadius: '50%', background: 'linear-gradient(180deg, #fffb96, #ff71ce 70%)', opacity: 0.8 })} />
-      <div className="vapor-floor" style={{ height: '28%' }} />
+      <div style={abs({ left: '50%', bottom: '24%', marginLeft: '-8vw' })}>
+        <RetroSun sizeVw={16} colors={['#fffb96', '#ff71ce', '#b967ff']} isStriped={false} />
+      </div>
+      <GridFloor heightPercent={28} lineColor="#ff71ce" crossColor="#01cdfe" baseColor="#2a1160" cellVw={6} speedSeconds={1.8} />
     </div>
   ),
 };
@@ -288,7 +286,7 @@ const pixel: ThemeDef = {
   safeBottom: '9vw',
   Backdrop: () => (
     <div style={FILL}>
-      <div style={abs({ left: 0, right: 0, bottom: 0, height: '6vw', backgroundColor: '#3a8a3a', backgroundImage: 'linear-gradient(90deg, #2d6e2d 4vw, transparent 4vw), linear-gradient(#5fc75f 1.2vw, #8b5a2b 1.2vw)', backgroundSize: '8vw 100%, 100% 100%', animation: 'pixel-ground 1.2s steps(8) infinite' })} />
+      <PixelGround height="6vw" />
     </div>
   ),
 };
